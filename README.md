@@ -117,3 +117,7 @@ streamlit run streamlit_app.py
 - Query 改写 → `pipeline.py` 入口
 - Hybrid 检索 → `es_client.py` 增加 BM25
 - Rerank → 召回后增加重排模块
+
+
+## 注
+此项目是为了测试RAG知识库的一个小demo，data里面的文档也是AI生成的关于长征的一些文字素材。
