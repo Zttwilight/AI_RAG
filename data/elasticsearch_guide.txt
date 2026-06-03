@@ -1,0 +1,33 @@
+Elasticsearch 向量检索配置指南
+
+一、索引 Mapping 设计
+
+在 Elasticsearch 8.11 及以上版本中，dense_vector 类型支持 index: true，可直接用于 kNN 近似最近邻检索。
+
+关键字段配置：
+- text：原始文本，类型 text，用于展示给 LLM
+- embedding：1024 维向量，类型 dense_vector，similarity 设为 cosine
+- source：文档来源文件名，类型 keyword
+
+二、kNN 查询参数
+
+k：返回的最近邻数量，MVP 默认 5
+num_candidates：候选集大小，建议设为 k 的 10 倍，如 k=5 时 num_candidates=50
+
+num_candidates 越大，召回越准确，但查询越慢。MVP 阶段 50 已足够。
+
+三、Docker 本地部署
+
+使用 docker compose 启动单节点 ES：
+- 镜像：elasticsearch:8.11.0
+- 关闭 xpack.security（仅本地开发）
+- 暴露端口 9200
+- JVM 堆内存建议 512MB 起
+
+健康检查：访问 http://localhost:9200 应返回集群名称和版本号。
+
+四、常见问题
+
+1. 索引为空：需先运行 ingest.py 建库脚本
+2. 召回不准：检查 Embedding 查询是否加了 bge 官方 query 前缀
+3. 版本过低：ES 7.x 不支持 indexed dense_vector 的 kNN，需升级到 8.11+

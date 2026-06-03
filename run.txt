@@ -1,0 +1,6 @@
+# 确认 Docker / ES 在跑
+docker compose up -d
+# 建库
+.\.venv\Scripts\python.exe scripts\ingest.py
+# 启动问答
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py

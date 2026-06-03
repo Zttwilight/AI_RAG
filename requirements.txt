@@ -1,0 +1,6 @@
+elasticsearch>=8.11,<9
+sentence-transformers>=2.2.0
+torch>=2.0.0
+dashscope>=1.14.0
+streamlit>=1.28.0
+python-dotenv>=1.0.0
